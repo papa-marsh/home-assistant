@@ -1,6 +1,7 @@
 .cache
 .cloud
 .storage
+image
 
 home-assistant_v2.db
 home-assistant_v2.db-shm
