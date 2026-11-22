@@ -1,0 +1,13 @@
+type: entities
+entities:
+  - entity: sensor.uptime
+    name: Last OS Restart
+  - entity: sensor.backup_state
+    name: Cloud Backup
+card_mod:
+  style:
+    "#states": |
+      div {
+        margin-top: -4px !important;
+        margin-bottom: -4px !important;
+      }
