@@ -22,6 +22,7 @@ bottomCard:
     show_month: false
     month_font_size: 10px
     show_location: false
+    today_indicator: false
   cardStyle: |
     ha-card {
       padding: 0 !important;
