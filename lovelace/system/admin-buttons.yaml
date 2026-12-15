@@ -3,32 +3,37 @@ cards:
   - type: horizontal-stack
     cards:
       - type: custom:button-card
-        name: Restart HASS
-        icon: mdi:home-assistant
-        tap_action:
-          action: call-service
-          service: homeassistant.restart
+        template: confirmation
+        variables:
+          name: Restart HASS
+          icon: mdi:home-assistant
+          action:
+            action: call-service
+            service: homeassistant.restart
         styles:
           card:
             - height: 104px
       - type: custom:button-card
-        name: Reload YAML
-        icon: mdi:file-refresh
-        tap_action:
-          action: call-service
-          service: homeassistant.reload_all
+        template: confirmation
+        variables:
+          name: Log Out
+          icon: mdi:logout
+          action:
+            action: javascript
+            # Quadruple brackets defer evaluation until the confirmed tap; button-card strips one layer when reading variables.
+            javascript: |
+              [[[[ this.dispatchEvent(new CustomEvent("hass-logout", { bubbles: true, composed: true })); ]]]]
         styles:
           card:
             - height: 104px
   - type: horizontal-stack
     cards:
       - type: custom:button-card
-        name: Log Out
-        icon: mdi:logout
+        name: Reload YAML
+        icon: mdi:file-refresh
         tap_action:
-          action: javascript
-          javascript: |
-            [[[ this.dispatchEvent(new CustomEvent("hass-logout", { bubbles: true, composed: true })); ]]]
+          action: call-service
+          service: homeassistant.reload_all
         styles:
           card:
             - height: 104px

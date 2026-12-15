@@ -1,3 +1,5 @@
+button_card_templates:
+  confirmation: !include lovelace/button-confirmation.yaml
 views:
   - theme: Backend-selected
     title: Overview

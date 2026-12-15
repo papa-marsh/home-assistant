@@ -1,3 +1,5 @@
+button_card_templates:
+  confirmation: !include lovelace/button-confirmation.yaml
 kiosk_mode: !include lovelace/cast-kiosk-mode.yaml
 sidebar: !include lovelace/cast-sidebar.yaml
 views:

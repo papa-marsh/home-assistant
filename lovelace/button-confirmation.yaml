@@ -1,0 +1,29 @@
+variables:
+  name: ""
+  icon: ""
+  action:
+    action: none
+name: >
+  [[[ return this._confirming ? "Are you sure?" : variables.name; ]]]
+icon: >
+  [[[ return this._confirming ? "mdi:alert-circle-outline" : variables.icon; ]]]
+tap_action:
+  action: javascript
+  javascript: |
+    [[[
+      clearTimeout(this._confirmTimeout);
+      this._confirming = !this._confirming;
+      this.requestUpdate("_config");
+      if (this._confirming) {
+        this._confirmTimeout = setTimeout(() => {
+          this._confirming = false;
+          this.requestUpdate("_config");
+        }, 3000);
+      } else {
+        helpers.runAction(variables.action);
+      }
+    ]]]
+styles:
+  name:
+    - color: >
+        [[[ return this._confirming ? "var(--custom-warning-text-color)" : "var(--primary-text-color)"; ]]]
